@@ -33,18 +33,83 @@ To answer this question, four sub-questions are defined. Together, they identify
 
 <img width="605" height="251" alt="Machine pipeline" src="https://github.com/user-attachments/assets/fc0c1724-95a8-42c7-b236-bb31ac1b3280" />
 
-== 4 Dataset description ==
-The data used in this research are provided by the Nederlandse Spoorwegen (NS). The data consists of approximately 1 million lines of train arrival and departure information. The data is for the train trips made in June 2024. The data is split per segment; each data line consists of particular information of the train between two stations.
+== 4 Dataset and scources ==
+=== 4.1 NS dataset description ===
+The data used in this research are provided by NS. The dataset consists of approximately 1 million lines of train arrival and departure information. The data contains the train trips made in June 2024. The data is split per segment, each data line consists of particular information of the train between two stations. Below in Table 1 a preview of the data is given:
 
-'' Table 1: Data set one line example ''
-{| class="wikitable"
-! DAGNR !! WEEK_DAG_NR !! TRAJECT !! DAGDEELTREIN !! TREINSERIEBASIS !! PLANTIJD_VERTREK
+'' Table 1: One data line of the whole dataset ''
+{| class="wikitable" style="text-align:center;"
+! Dagnr 
+! Week_Dag_nr 
+! Traject 
+! Dagdeeltrain 
+! Treinseriebasis 
+! Plantijd_Vertrek 
+! Uitvoertijd_Aankomst 
+! Uitvoertijd_Vertrek 
+! Bewegingnr 
+! P_Real 
+! P_Prog 
+! Afwijking
 |-
-| 1 || 6 || Hgl_Dv || Weekend || 140 || 20:09:00.000
-|-
-| colspan="6" |
-'''UITVOERTIJD_AANKOMST''' 21:04:18.000 — '''UITVOERTIJD_VERTREK''' 20:32:32.000 — '''BEWEGINGNR''' 140 — '''P_REAL''' 317.49 — '''P_PROG''' 487.67 — '''AFWIJKING''' 0.5361
+| 1 
+| 6 
+| Hgl_Dv 
+| Weekend 
+| 140 
+| 20:09:00.000 
+| 21:04:18.000 
+| 20:32:32.000 
+| 140 
+| 317.49 
+| 487.67 
+| 0.5361
 |}
+
+Below in Table 2, the descriptions of each data column are given.
+
+'' Table 2: Explanation of dataset column names.''
+{| class="wikitable" style="width:100%;"
+! Column Names
+! Explanation
+|-
+| Dagnr
+| Day number: unique date ID (hashed).
+|-
+| Week_Dag_nr
+| Day of week (1=Monday, 7=Sunday).
+|-
+| Traject
+| Station-to-station leg of a train (the train does not stop between those stations, so the passenger number is constant).
+|-
+| Dagdeeltrein
+| Time-of-day period: ''ochtendspits'' = AM peak, ''avondspits'' = PM peak, ''daluren'' = off-peak, ''weekend'' = weekend day (all day).
+|-
+| Treinseriebasis
+| Train line number.
+|-
+| Plantijd_Vertrek
+| Planned departure time from the first station of the station-to-station leg.
+|-
+| Uitvoertijd_Aankomst
+| Realized arrival time at the last station of the station-to-station leg.
+|-
+| Uitvoertijd_Vertrek
+| Realized departure time from the first station of the station-to-station leg.
+|-
+| Bewegingsnummer
+| Train number: key to couple subsequent station-to-station legs of the same train movement.
+|-
+| Realisatie
+| Realized number of passengers on the train for that station-to-station leg (the variable to be explained by the model).
+|-
+| Prognose_Reizen
+| Prediction of the number of passengers made 7 weeks before operation.
+|-
+| Afwijking
+| Relative difference of PROGNOSE_REIZEN compared to REALISATIE.
+|}
+
 
 == 5 Methodology ==
 === 5.1 Data collection ===

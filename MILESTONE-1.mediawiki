@@ -1,0 +1,115 @@
+'''Authors:'''
+* Alejandro Fiatt (6250580)
+* Amelija Ancupane (6315380)
+* Laure Roché (6553184)
+* Luuk van der Horn (5344921)
+* Merel Krämer (495844)
+
+'''Date:''' 23 September 2025
+
+== 1 Introduction ==
+When planning a train journey in the Netherlands, many passengers use the NS Reisplanner application. For each travel option, this application not only shows the fastest route between two places, but also indicates how busy a train is expected to be. This is presented in three levels of crowding and allows passengers who are not bound to a fixed schedule to plan their trip differently, for example, by choosing a less crowded train.
+
+Accurately forecasting passenger numbers is not only valuable for passengers but also essential for NS as a railway operator to allocate capacity efficiently and ensure service quality. Currently, NS predicts passenger numbers several weeks in advance and refines these forecasts on the day of operation using a model that incorporates real-time information. The model’s accuracy is limited to normal operating conditions, highlighting the need for improved predictions during disruptions.
+
+Disruptions such as delays, cancellations, or unexpected events can cause passenger flows to change suddenly, making accurate forecasting much more difficult. The scarcity of historical data on such irregular situations further complicates the development of reliable models. Nevertheless, short-term passenger predictions during disruptions are essential for supporting real-time operational decisions. Accurate forecasts can help NS adjust train capacity, provide timely passenger guidance, and mitigate the negative impacts of service interruptions on both passengers and railway operations.
+
+== 2 Research questions ==
+''Main research question:'' What factors and data can be used to predict short-term passenger numbers on NS trains under disrupted operational conditions?
+
+''Sub-questions:'' 
+* Which disruption types, like delays, cancellations, or weather, have the greatest impact on passenger numbers?
+* How can realized timetable data and disruption reports be combined with historic passenger counts for prediction?
+* What are the challenges of limited training data for disrupted scenarios, and how can they be addressed?
+* How accurate can short-term predictions of 1 hour ahead be made during disruptions in the study area?
+
+== 3 Machine Learning pipeline ==
+
+<img width="605" height="251" alt="Machine pipeline" src="https://github.com/user-attachments/assets/fc0c1724-95a8-42c7-b236-bb31ac1b3280" />
+
+== 4 Dataset description ==
+The data used in this research are provided by the Nederlandse Spoorwegen (NS). The data consists of approximately 1 million lines of train arrival and departure information. The data is for the train trips made in June 2024. The data is split per segment; each data line consists of particular information of the train between two stations.
+
+'' Table 1: Data set one line example ''
+{| class="wikitable"
+! DAGNR !! WEEK_DAG_NR !! TRAJECT !! DAGDEELTREIN !! TREINSERIEBASIS !! PLANTIJD_VERTREK
+|-
+| 1 || 6 || Hgl_Dv || Weekend || 140 || 20:09:00.000
+|-
+| colspan="6" |
+'''UITVOERTIJD_AANKOMST''' 21:04:18.000 — '''UITVOERTIJD_VERTREK''' 20:32:32.000 — '''BEWEGINGNR''' 140 — '''P_REAL''' 317.49 — '''P_PROG''' 487.67 — '''AFWIJKING''' 0.5361
+|}
+
+== 5 Methodology ==
+=== 5.1 Data collection ===
+''Target variable:'' adjustment on the 7-week estimate of passenger number
+
+To do:
+* check if data is accurate and consistent
+** check if travel times are consistent
+** check if arrival/departure times are logical
+** check if there are duplicates
+** do we have another way to check this?
+* Check data bias, representativeness, and distribution
+
+=== 5.2 Feature engineering ===
+Feature analysis: inputs relevant for predicting our target variable, and how we can transform existing features to obtain them—or whether we need to collect additional data.
+
+''Table 2: Column Explanation / Dataset columns''
+{| class="wikitable"
+! Column !! Explanation
+|-
+| DAGNR || Day number: unique date ID (hashed).
+|-
+| WEEK_DAG_NR || Day of week (1=Monday, 7=Sunday).
+|-
+| TRAJECT || Station-to-station leg of a train (the train does not stop between those stations, so the passenger number is constant).
+|-
+| DAGDEELTREIN || Time-of-day period: ochtendspits = AM peak, avondspits = PM peak, daluren = off-peak, weekend = weekend day.
+|-
+| TREINERIEBASIS || Train line number.
+|-
+| PLANTIJD_VERTREK || Planned departure time from the first station of the station-to-station leg.
+|-
+| UITVOERTIJD_AANKOMST || Realized arrival time at the last station of the station-to-station leg.
+|-
+| UITVOERTIJD_VERTREK || Realized departure time from the first station of the station-to-station leg.
+|-
+| BEWEGINGNUMMER || Train number: key to couple subsequent station-to-station legs of the same train movement.
+|-
+| REALISATIE || Realized number of passengers on the train for that station-to-station leg (the variable to be explained by the model).
+|-
+| PROGNOSE_REIZEN || Prediction of the number of passengers made 7 weeks before operation.
+|-
+| AFWIJKING || Relative difference of PROGNOSE_REIZEN compared to REALISATIE.
+|}
+
+==== Relevant features / How to obtain them ====
+* Date — The first DAGNR is a Saturday. As the dataset is from 2024, it can only be Saturday June 1st. We can thus deduce all the remaining days with DAGNR and WEEK_DAG_NR.
+* Peak hour — Binary variable based on PLANTIJD_VERTREK.
+* Delay — Difference between UITVOERTIJD_VERTREK and PLANTIJD_VERTREK.
+* IC/Sprinter — Data to collect.
+* Disruption description — Data to collect.
+* Capacity of the train — Data to collect.
+* Filling of the train — REALISATIE/Capacity.
+* Icon displayed on NS for train filling — Compare the filling of the train to the boundaries set by NS for each icon.
+* Trains that were canceled — Data to collect.
+
+=== 5.3 Constraints and risks ===
+* Difficult to forecast human behaviour.
+* Lot of inputs and variables.
+* With a group of five, it’s hard to align our schedules to organize meetings.
+* Big data file requires long processing times.
+
+== 6 Diary ==
+* 21-09-2025 — Reception of the full dataset
+* 17-09-2025 — Meeting on-campus
+** Setup of the Github
+** Discussion about the project, its scope, our goals, the target variables
+** What could be the most relevant features
+** Data that we need and where we can get it (ask to NS, browse on Internet...)
+** Exchange with NS to get the full dataset
+** Small graphical productions
+** How we will assess the performance of our results
+** Constraints and risks
+

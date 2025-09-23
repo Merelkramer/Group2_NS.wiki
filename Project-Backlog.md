@@ -31,3 +31,9 @@ _"What factors and data can be used to predict short-term passenger numbers on N
 * Disruptions log
 
 ## Current Planned Tech Stack
+
+Operating Systems: Windows and MacOS
+Server-Side Programming: Python
+Version control: GitHub
+Development environment: Visual Studio code
+Documentation: Github Wiki

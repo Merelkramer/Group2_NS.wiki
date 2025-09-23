@@ -107,15 +107,5 @@ Feature analysis: inputs relevant for predicting our target variable, and how we
 * With a group of five, it’s hard to align our schedules to organize meetings.
 * Big data file requires long processing times.
 
-== 6 Diary ==
-* 21-09-2025 — Reception of the full dataset
-* 17-09-2025 — Meeting on-campus
-** Setup of the Github
-** Discussion about the project, its scope, our goals, the target variables
-** What could be the most relevant features
-** Data that we need and where we can get it (ask to NS, browse on Internet...)
-** Exchange with NS to get the full dataset
-** Small graphical productions
-** How we will assess the performance of our results
-** Constraints and risks
+
 

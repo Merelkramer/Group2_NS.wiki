@@ -26,7 +26,8 @@ _"What factors and data can be used to predict short-term passenger numbers on N
 | 24-09-2025 | Meeting on-campus       | |
 
 ## Data
-* NS
+* NS Dataset
 * Weather data
+* Disruptions log
 
 ## Current Planned Tech Stack

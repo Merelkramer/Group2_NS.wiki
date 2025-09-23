@@ -9,7 +9,7 @@
 * Main Research Question:
 _"What factors and data can be used to predict short-term passenger numbers on NS trains under disrupted operational conditions?"_
 
-* Subresearch Questions:
+* Sub-questions:
 1. Which internal and external factors, have the greatest impact on passenger numbers during disruptions?
 2. What are the effects of different disruption types on short-term passenger flows?
 3. Which combination of data input best represents passenger behavior during disruptions?

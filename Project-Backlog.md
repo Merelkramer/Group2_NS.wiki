@@ -32,8 +32,8 @@ _"What factors and data can be used to predict short-term passenger numbers on N
 
 ## Current Planned Tech Stack
 
-Operating Systems: Windows and MacOS
-Server-Side Programming: Python
-Version control: GitHub
-Development environment: Visual Studio code
-Documentation: Github Wiki
+* Operating Systems: Windows and MacOS 
+* Server-Side Programming: Python 
+* Version control: GitHub
+* Development environment: Visual Studio code
+* Documentation: Github Wiki

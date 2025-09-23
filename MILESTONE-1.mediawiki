@@ -17,11 +17,11 @@ Disruptions such as delays, cancellations, or unexpected events can cause passen
 == 2 Research questions ==
 ''Main research question:'' What factors and data can be used to predict short-term passenger numbers on NS trains under disrupted operational conditions?
 
-''Sub-questions:'' 
-* Which disruption types, like delays, cancellations, or weather, have the greatest impact on passenger numbers?
-* How can realized timetable data and disruption reports be combined with historic passenger counts for prediction?
-* What are the challenges of limited training data for disrupted scenarios, and how can they be addressed?
-* How accurate can short-term predictions of 1 hour ahead be made during disruptions in the study area?
+''Sub-questions:'' <br>
+1. Relevant data: Which internal and external factors, have the greatest impact on passenger numbers during disruptions? <br>
+2. Impact of disruptions: What are the effects of different disruption types on short-term passenger flows? <br>
+3. Model inputs: Which combination of data input best represents passenger behavior during disruptions?<br>
+4. Prediction Aacuracy: What level of accuracy can be achieved in predicting passenger numbers during disruptions, and which factors contribute most to improved predictions?
 
 == 3 Machine Learning pipeline ==
 

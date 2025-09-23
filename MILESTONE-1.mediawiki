@@ -110,6 +110,16 @@ Below in Table 2, the descriptions of each data column are given.
 | Relative difference of PROGNOSE_REIZEN compared to REALISATIE.
 |}
 
+=== 4.2 Additional data sources (Still need to gather) ===
+* Disruption logs (from NS): cancellations, delay reasons, type of disruption (e.g., technical, external, weather).
+* Weather data (e.g., from KNMI, open data): temperature, precipitation, extreme conditions — since weather can cause delays and influence passenger flows.
+* Event data: large-scale events (concerts, football matches, demonstrations) that can drive unusual demand.
+* Calendar information: holidays, vacation periods
+
+=== 4.3 Study area ===
+The study area of this project is a part of the Dutch railway network. It includes the network between Amsterdam Schiphol, Den Haag centraal and Rotterdam centraal. Which also includes the High Speed rail between Amsterdam Schiphol and Rotterdam centraal. An overview of the study area is provided in Figure 1.
+
+
 
 == 5 Methodology ==
 === 5.1 Data collection ===

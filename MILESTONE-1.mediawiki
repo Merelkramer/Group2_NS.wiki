@@ -122,65 +122,69 @@ The study area of this project is a part of the Dutch railway network. It includ
 
 
 == 5 Methodology ==
-=== 5.1 Data collection ===
-''Target variable:'' adjustment on the 7-week estimate of passenger number
+== 5.1.1 Data preparation ==
 
-To do:
-* check if data is accurate and consistent
+=== Overview available data ===
+
+'''To do:'''
+* Check if data is accurate and consistent
 ** check if travel times are consistent
 ** check if arrival/departure times are logical
 ** check if there are duplicates
-** do we have another way to check this?
 * Check data bias, representativeness, and distribution
+* Data visualization
+** Prepare multiple visualizations of the given data such as prediction accuracy of the NS model vs weekday, ticket period, time of day etc.
+** Get trends on passenger numbers based on days, time of day, ticket type (e.g. peak)
 
-=== 5.2 Feature engineering ===
-Feature analysis: inputs relevant for predicting our target variable, and how we can transform existing features to obtain them—or whether we need to collect additional data.
+=== 5.1.2 Cleaning data ===
 
-''Table 2: Column Explanation / Dataset columns''
-{| class="wikitable"
-! Column !! Explanation
+== 5.2 Feature engineering ==
+
+=== 5.2.1 Feature analysis ===
+Inputs relevant for predicting our target variable, and how we can transform existing features to obtain them—or whether we need to collect additional data.
+
+{| class="wikitable" style="width:100%;"
+! Relevant features
+! How to obtain them with the data we have
 |-
-| DAGNR || Day number: unique date ID (hashed).
+| Date
+| The first DAGNR is a Saturday. As the dataset is from 2024, it can only be Saturday June 1st. We can thus deduce all the remaining days with DAGNR and WEEK_DAG_NR.
 |-
-| WEEK_DAG_NR || Day of week (1=Monday, 7=Sunday).
+| Peak hour
+| Binary variable based on PLANTIJD_VERTREK.
 |-
-| TRAJECT || Station-to-station leg of a train (the train does not stop between those stations, so the passenger number is constant).
+| Delay
+| Difference between UITVOERTIJD_VERTREK and PLANTIJD_VERTREK.
 |-
-| DAGDEELTREIN || Time-of-day period: ochtendspits = AM peak, avondspits = PM peak, daluren = off-peak, weekend = weekend day.
+| IC/Sprinter
+| Data to collect.
 |-
-| TREINERIEBASIS || Train line number.
+| Disruption description
+| Data to collect.
 |-
-| PLANTIJD_VERTREK || Planned departure time from the first station of the station-to-station leg.
+| Capacity of the train
+| Data to collect.
 |-
-| UITVOERTIJD_AANKOMST || Realized arrival time at the last station of the station-to-station leg.
+| Filling of the train
+| REALISATIE / Capacity.
 |-
-| UITVOERTIJD_VERTREK || Realized departure time from the first station of the station-to-station leg.
+| Icon displayed on NS for train filling
+| Compare the filling of the train to the boundaries set by NS for each icon.
 |-
-| BEWEGINGNUMMER || Train number: key to couple subsequent station-to-station legs of the same train movement.
-|-
-| REALISATIE || Realized number of passengers on the train for that station-to-station leg (the variable to be explained by the model).
-|-
-| PROGNOSE_REIZEN || Prediction of the number of passengers made 7 weeks before operation.
-|-
-| AFWIJKING || Relative difference of PROGNOSE_REIZEN compared to REALISATIE.
+| Trains that were canceled
+| Data to collect.
 |}
 
-==== Relevant features / How to obtain them ====
-* Date — The first DAGNR is a Saturday. As the dataset is from 2024, it can only be Saturday June 1st. We can thus deduce all the remaining days with DAGNR and WEEK_DAG_NR.
-* Peak hour — Binary variable based on PLANTIJD_VERTREK.
-* Delay — Difference between UITVOERTIJD_VERTREK and PLANTIJD_VERTREK.
-* IC/Sprinter — Data to collect.
-* Disruption description — Data to collect.
-* Capacity of the train — Data to collect.
-* Filling of the train — REALISATIE/Capacity.
-* Icon displayed on NS for train filling — Compare the filling of the train to the boundaries set by NS for each icon.
-* Trains that were canceled — Data to collect.
-
-=== 5.3 Constraints and risks ===
-* Difficult to forecast human behaviour.
-* Lot of inputs and variables.
+=== 5.2.2 Constraints and risks ===
+* Difficult to forecast human behavior.
+* Many inputs and variables.
 * With a group of five, it’s hard to align our schedules to organize meetings.
 * Big data file requires long processing times.
+
+== 5.3 Model selection and development ==
+
+== 5.4 Model training and evaluation ==
+
 
 
 

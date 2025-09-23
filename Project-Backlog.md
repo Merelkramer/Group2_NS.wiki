@@ -15,7 +15,7 @@ _"What factors and data can be used to predict short-term passenger numbers on N
 3. Which combination of data input best represents passenger behavior during disruptions?
 4. What level of accuracy can be achieved in predicting passenger numbers during disruptions, and which factors contribute most to improved predictions?
 
-## Changes/update in the backlog:
+## Backlog:
 
 | Date       | Task/Event              | Details                                                                 |
 |------------|-------------------------|-------------------------------------------------------------------------|

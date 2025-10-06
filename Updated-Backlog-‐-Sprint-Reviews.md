@@ -44,17 +44,17 @@ We updated and completed the backlog to ensure adequate team collaboration for t
 
 ### 23/09/2025 
 
--Sprint 1 review was conducted
--Task were assigned for next sprint
+- Sprint 1 review was conducted
+- Task were assigned for next sprint
 
 ### 30/09/2025 
 
--Sprint 2 review was conducted
--ML models were selected
--Data visualizations on sample were discussed
--Data visualization to be expanded to whole data set
--Set up presentation for midterm check
--Task were assigned for next sprint
+- Sprint 2 review was conducted
+- ML models were selected
+- Data visualizations on sample were discussed
+- Data visualization to be expanded to whole data set
+- Set up presentation for midterm check
+- Task were assigned for next sprint
 
 ### 06/10/2025
 

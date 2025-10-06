@@ -58,4 +58,6 @@ We updated and completed the backlog to ensure adequate team collaboration for t
 
 ### 06/10/2025
 
--
+- Prepare for midterm presentation
+- Discuss what will be presented 
+- Discuss questions for NS 

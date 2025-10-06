@@ -32,4 +32,30 @@ We updated and completed the backlog to ensure adequate team collaboration for t
 
 # Group Meetings
 
+### 17/09/2025
+- Setup of the GitHub repository 
+- Discussion about project scope, goals, and target variables 
+- Identification of relevant features 
+- Data needs and sources (NS + open data) 
+- Exchange with NS to obtain the full dataset 
+- Small graphical explorations 
+- Definition of performance assessment strategy
+- Identification of constraints and risks
 
+### 23/09/2025 
+
+-Sprint 1 review was conducted
+-Task were assigned for next sprint
+
+### 30/09/2025 
+
+-Sprint 2 review was conducted
+-ML models were selected
+-Data visualizations on sample were discussed
+-Data visualization to be expanded to whole data set
+-Set up presentation for midterm check
+-Task were assigned for next sprint
+
+### 06/10/2025
+
+-

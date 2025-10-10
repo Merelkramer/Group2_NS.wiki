@@ -28,6 +28,22 @@ We updated and completed the backlog to ensure adequate team collaboration for t
 - **What could be improved:** .  
 - **Next steps:** Begin cleaning the complete dataset, start implementing the ML models, and prepare for the midterm check (Assignment 2).  
 
+
+## Sprint 3
+
+### Review
+
+The team met with NS to discuss the project’s direction and clarify the next steps. Based on the meeting, it was agreed that the initial focus would be on train delays rather than broader disruptions, particularly emphasizing small delays. Integrating the disruption data of trains into the main dataset was not fully acheived, but the NS team gave recommendation on how to move forward.
+
+In parallel, progress continued on the machine learning implementation, focusing on Linear Regression and Gradient Boosted Trees, as discussed with NS. The team also explored the potential inclusion of event and weather data to test the robustness of the models, in a later stage. The discussion about balancing positive and negative effects in passenger count was noted for further exploration.
+
+### Retrospective
+
+- **What went well:** The meeting with NS provided valuable feedback and alignment on priorities. The team refined its focus and clarified the modelling strategy. Improved communication and more frequent meetings have significantly enhanced coordination and decision-making.
+
+- **What could be improved:** Data integration between disruption, event, and weather sources remains complex and needs careful handling. Further clarity is needed on how to quantify and separate positive versus negative contributing factors.
+
+- **Next steps:** Finalize integration of the disruption and status data. Begin model training using the cleaned dataset with Linear Regression and Gradient Boosted Trees. Explore the addition of event and weather data as extra features for model validation. Continue maintaining regular communication with NS to ensure alignment.
 ---
 
 # Group Meetings
@@ -61,3 +77,18 @@ We updated and completed the backlog to ensure adequate team collaboration for t
 - Prepare for midterm presentation
 - Discuss what will be presented 
 - Discuss questions for NS 
+
+### 07/10/2025
+
+- Project progress presentation at NS
+- Recommendation to focus on delays, not so much on major events or weather
+- Try to separate effects of people who want to take another train from those who board the next train
+- Try to integrate disruptions to main data set by looking at infrastructure used
+- Gradient Boosted Trees was determined to be an interesting choice for the ML model
+
+### 10/10/2025
+
+- Challenges with disruption data set persist, help will be asked from TA and NS
+- Effects of delays was visualized, but no trend could be determined
+- Effects of delays will be analyzed separate for Sprinter and Intercity trains
+- Gradient Boosted Trees algorithm to be developed

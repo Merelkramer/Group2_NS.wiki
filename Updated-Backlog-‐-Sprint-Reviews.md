@@ -92,3 +92,10 @@ In parallel, progress continued on the machine learning implementation, focusing
 - Effects of delays was visualized, but no trend could be determined
 - Effects of delays will be analyzed separate for Sprinter and Intercity trains
 - Gradient Boosted Trees algorithm to be developed
+
+### 13/10/2025 
+
+- Preparation for the meeting tomorrow with the teaching team
+- Review of the Linear Regression code 
+- Cleaning of our files
+- Discussion about improving some data visualizations 

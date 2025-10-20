@@ -99,3 +99,18 @@ In parallel, progress continued on the machine learning implementation, focusing
 - Review of the Linear Regression code 
 - Cleaning of our files
 - Discussion about improving some data visualizations 
+
+### 14/10/2025
+
+- Outcome of midterm check was discussed
+- Retrospective about working process
+- Professor feedback: do not use neural networks, involve TA and NS more
+- To do: Combine all work into a single codebase, add weather data, conduct feature engineering on ML models
+
+### 17/10/2025
+
+- TA's input regarding ML Model
+- Add feature "cancelation within last hour"
+- Remove features that don't add value
+- Train model only with delayed data
+- Improve delay impact visualization, select what to show

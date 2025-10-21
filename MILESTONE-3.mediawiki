@@ -1,3 +1,14 @@
+= Project =
+
+'''Authors:'''
+* Alejandro Fiatt (6250580)
+* Amelija Ancupane (6315380)
+* Laure Roché (6553184)
+* Luuk van der Horn (5344921)
+* Merel Krämer (4958446)
+
+'''Date:''' 21 October 2025
+
 == 1 Introduction ==
 When planning a train journey in the Netherlands, many passengers use the '''NS Reisplanner''' application. For each travel option, this application not only shows the fastest route between two places, but also indicates how busy a train is expected to be. This is presented in three levels of crowding and allows passengers who are not bound to a fixed schedule to plan their trip differently — for example, by choosing a less crowded train.
 
@@ -29,6 +40,9 @@ The study area of this project is a part of the Dutch railway network. It includ
 Within this network of the study area, the following stations are included: Schiphol Airport(Shl), Hoofddorp(Hfd), Rotterdam Centraal (Rtd), Nieuw Vennep (Nvp), Sassenheim (SSh), Leiden (Ledn), De Vink (Dvnk), Voorschoten (Vst),  Den Haag Mariahoeve (Gvm), Den Haag Laan van NOI (Laa),  Den Haag Centraal Station (Gvc), Den Haag HS (Gv), Den Haag Moerwijk (Gvmw), Rijswijk (Rsw), Delft (Dt), Delft Campus (Dtcp), Schiedam Centrum (Sdm).
 
 [[File:image.png|thumb|center|600px|Overview of the study area with NS train lines]]
+
+images/image.png
+https://github.com/Merelkramer/Group2_NS/blob/1e7c2d8db00de71053bd90384a32f5b205a78be0/images/image.png
 
 == 4 Data overview ==
 This study uses train operation data provided by Nederlandse Spoorwegen (NS), covering all train movements within the selected study area during June 2024. The dataset includes approximately one million records with detailed information on scheduled and actual arrival and departure times, train series, and passenger estimates.

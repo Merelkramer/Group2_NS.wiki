@@ -9,14 +9,15 @@
 
 '''Date:''' 21 October 2025
 
-== 1 Introduction ==
+= 1 Introduction =
+== 1.1 Background ==
 When planning a train journey in the Netherlands, many passengers use the '''NS Reisplanner''' application. For each travel option, this application not only shows the fastest route between two places, but also indicates how busy a train is expected to be. This is presented in three levels of crowding and allows passengers who are not bound to a fixed schedule to plan their trip differently — for example, by choosing a less crowded train.
 
 Accurately forecasting passenger numbers is not only valuable for passengers but also essential for NS as a railway operator to allocate capacity efficiently and ensure service quality. Currently, NS predicts passenger numbers seven weeks in advance and refines these forecasts on the day of operation using a model that incorporates real-time information. However, the model’s accuracy is limited to normal operating conditions, highlighting the need for improved predictions during disruptions.
 
 Disruptions such as delays, cancellations, or unexpected events can cause passenger flows to change suddenly, making accurate forecasting much more difficult. The scarcity of historical data on such irregular situations further complicates the development of reliable models. Nevertheless, short-term passenger predictions during disruptions are essential to support immediate operational decisions. Accurate forecasts can help NS adjust train capacity, provide timely passenger guidance, and mitigate the negative impacts of service interruptions on both passengers and railway operations.
 
-== 2 Research objective and questions ==
+== 1.2 Research objective and questions ==
 The limitation of current NS prediction models to normal operating conditions leaves a clear gap in forecasting during disruptions, when accurate passenger information is most needed. This study addresses that gap by investigating how short-term passenger numbers can be predicted under disrupted conditions, using the available NS and external data sources. <br>
 
 The research question therefore formulates as follows: <br>
@@ -34,32 +35,124 @@ short-term prediction model adjusted to disrupted operational conditions. These 
 
 '''3. Model evaluation and insights:''' To what extent does the inclusion of disruption-related factors improve prediction accuracy, and what do the most influential features reveal about passenger behavior during disruptions? <br>
 
-== 3 Study area ==
-The study area of this project is a part of the Dutch railway network. It includes the corridor between Amsterdam Schiphol Airport, The Hague (Den Haag) Centraal, and Rotterdam Centraal, covering both the conventional railway lines and the high-speed rail connection between Schiphol and Rotterdam. An overview of the study area is provided in Figure 1.
+== 1.3 Study area ==
+The study area of this project is a part of the Dutch railway network. It includes the corridor between Amsterdam Schiphol Airport, The Hague (Den Haag) Centraal, and Rotterdam Centraal, covering both the conventional railway lines and the high-speed rail connection between Schiphol and Rotterdam. An overview of the study area is provided in Figure 1 below.
 
 Within this network of the study area, the following stations are included: Schiphol Airport(Shl), Hoofddorp(Hfd), Rotterdam Centraal (Rtd), Nieuw Vennep (Nvp), Sassenheim (SSh), Leiden (Ledn), De Vink (Dvnk), Voorschoten (Vst),  Den Haag Mariahoeve (Gvm), Den Haag Laan van NOI (Laa),  Den Haag Centraal Station (Gvc), Den Haag HS (Gv), Den Haag Moerwijk (Gvmw), Rijswijk (Rsw), Delft (Dt), Delft Campus (Dtcp), Schiedam Centrum (Sdm).
 
-[[File:image.png|thumb|center|600px|Overview of the study area with NS train lines]]
+<img width="605" height="251" alt="Study Area" src="https://github.com/Merelkramer/Group2_NS/blob/1e7c2d8db00de71053bd90384a32f5b205a78be0/images/image.png" /> <br>
+''Figure 1: Overview study area with the trainlines of NS''
 
-images/image.png
-https://github.com/Merelkramer/Group2_NS/blob/1e7c2d8db00de71053bd90384a32f5b205a78be0/images/image.png
-
-== 4 Data overview ==
+== 1.4 Data overview ==
 This study uses train operation data provided by Nederlandse Spoorwegen (NS), covering all train movements within the selected study area during June 2024. The dataset includes approximately one million records with detailed information on scheduled and actual arrival and departure times, train series, and passenger estimates.
 
 In addition, external data sources were incorporated to account for external influences on passenger behavior, including weather data from the Royal Netherlands Meteorological Institute (KNMI) and event information for the same period.
 
-The detailed preprocessing and integration of these datasets are described in Section 2.
+The detailed preprocessing and integration of these datasets are described in Chapter 2.
 
-== 5 Structure of the report ==
+== 1.5 Structure of the report ==
 The report is structured as follows: <br>
 
-The '''Introduction''' presents the background, objectives, and research questions.
 
-The '''Methodology''' describes the data preparation, feature engineering, and model development.
+= Methodology =
 
-The '''Results''' section presents the model evaluation outcomes and findings.
+== 2.1 Data == 
 
-The '''Discussion''' interprets the results and their implications.
+=== 2.1.1 Data Collection and Description ===
+The train data used in this report were provided by NS and contain detailed operational records of train move-
+ments in the Netherlands. The dataset consists of approximately one million rows, where each record repre-
+sents a train on a specific segment, which is the journey of a train between two consecutive stations. For each
+segment, various attributes are available, such as planned and actual departure times, route identifiers, and
+passenger forecasts. A preview of the data attributes is shown in Table 1. In Table 2, the descriptions of each
+attribute is given.
 
-The '''Conclusion''' summarizes the key insights and provides recommendations for further research.
+'' Table 1: One data line of the whole dataset ''
+{| class="wikitable" style="text-align:center;"
+! Dagnr 
+! Week_Dag_nr 
+! Traject 
+! Dagdeeltrain 
+! Treinseriebasis 
+! Plantijd_Vertrek 
+! Uitvoertijd_Aankomst 
+! Uitvoertijd_Vertrek 
+! Bewegingnr 
+! P_Real 
+! P_Prog 
+! Afwijking
+|-
+| 1 
+| 6 
+| Hgl_Dv 
+| Weekend 
+| 140 
+| 20:09:00.000 
+| 21:04:18.000 
+| 20:32:32.000 
+| 140 
+| 317.49 
+| 487.67 
+| 0.5361
+|}
+
+
+'' Table 2: Explanation of dataset column names.''
+{| class="wikitable" style="width:100%;"
+! Column Names
+! Explanation
+|-
+| Dagnr
+| Day number: unique date ID (hashed).
+|-
+| Week_Dag_nr
+| Day of week (1=Monday, 7=Sunday).
+|-
+| Traject
+| Station-to-station leg of a train (the train does not stop between those stations, so the passenger number is constant).
+|-
+| Dagdeeltrein
+| Time-of-day period: ''ochtendspits'' = AM peak, ''avondspits'' = PM peak, ''daluren'' = off-peak, ''weekend'' = weekend day (all day).
+|-
+| Treinseriebasis
+| Train line number.
+|-
+| Plantijd_Vertrek
+| Planned departure time from the first station of the station-to-station leg.
+|-
+| Uitvoertijd_Aankomst
+| Realized arrival time at the last station of the station-to-station leg.
+|-
+| Uitvoertijd_Vertrek
+| Realized departure time from the first station of the station-to-station leg.
+|-
+| Bewegingsnummer
+| Train number: key to couple subsequent station-to-station legs of the same train movement.
+|-
+| Realisatie
+| Realized number of passengers on the train for that station-to-station leg (the variable to be explained by the model).
+|-
+| Prognose_Reizen
+| Prediction of the number of passengers made 7 weeks before operation.
+|-
+| Afwijking
+| Relative difference of PROGNOSE_REIZEN compared to REALISATIE.
+|}
+
+The NS dataset covers June 2024, a month that included several events which may have influenced travel
+behavior. For example, the European Parliament elections took place from 6 to 9 June, while Father’s Day and
+Eid al-Adha (Offerfeest) both occurred on Sunday 16 June. In addition, multiple large public events took place
+during this period, such as the Pinkpop Festival (7–9 June, Landgraaf), Best Kept Secret Festival (13–16 June,
+Hilvarenbeek), and Awakenings Festival (27–30 June, Spaarnwoude). These events are likely to have caused
+localized peaks in passenger demand, particularly in the southern and western regions of the country. <br>
+
+To better understand passenger behavior under varying conditions, external data such as weather information
+is also considered. Weather factors, including precipitation, temperature, and wind speed, can substantially
+affect train usage. For example, bad weather may discourage cycling or walking to stations, which may lead to
+lower train demand, while pleasant weather can stimulate leisure trips. Additionally extreme weather conditions
+can increase the likelihood or severity of disruptions, thereby influencing both supply and demand dynamics.
+For this research, weather data from the Koninklijk Nederlands Meteorologisch Instituut (KNMI) are used. A
+visual overview of the weather conditions in June 2024 as reported by KNMI is presented in Figure 2. <br>
+
+Incorporating such external data like weather, national holidays, and large events allows the model to better
+capture non-routine travel patterns, particularly during disruptive situations, which are the main focus of this
+study.

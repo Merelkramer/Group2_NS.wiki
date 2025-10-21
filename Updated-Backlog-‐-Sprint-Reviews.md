@@ -114,3 +114,13 @@ In parallel, progress continued on the machine learning implementation, focusing
 - Remove features that don't add value
 - Train model only with delayed data
 - Improve delay impact visualization, select what to show
+
+### 21/10/2025
+
+- Ask NS about their model, what variables take into account, look for dependant feature
+- Categorize disruptions
+- Feature combination
+- Separate data between IC and sprinter
+- Look at specific disruption behaviour
+- Include shap importance of variables
+- Conduct parameter tuning

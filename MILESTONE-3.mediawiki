@@ -158,4 +158,4 @@ capture non-routine travel patterns, particularly during disruptive situations, 
 study.
 
 <img width="305" height="151" alt="Study Area" src="https://github.com/Merelkramer/Group2_NS/blob/4b426de68ac1f6b9e656964ed0dc9a9b86cb4786/images/Weerdata.png" /> <br>
- <img src="https://github.com/Merelkramer/Group2_NS/blob/4b426de68ac1f6b9e656964ed0dc9a9b86cb4786/images/neerslagdata.png" /> 
+<img width="305" height="151" alt="Neerslag" src="https://github.com/Merelkramer/Group2_NS/blob/4b426de68ac1f6b9e656964ed0dc9a9b86cb4786/images/neerslagdata.png" /> 

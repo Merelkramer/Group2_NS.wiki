@@ -157,5 +157,9 @@ Incorporating such external data like weather, national holidays, and large even
 capture non-routine travel patterns, particularly during disruptive situations, which are the main focus of this
 study.
 
-<img width="305" height="151" alt="Study Area" src="https://github.com/Merelkramer/Group2_NS/blob/4b426de68ac1f6b9e656964ed0dc9a9b86cb4786/images/Weerdata.png" /> <br>
-<img width="305" height="151" alt="Neerslag" src="https://github.com/Merelkramer/Group2_NS/blob/4b426de68ac1f6b9e656964ed0dc9a9b86cb4786/images/neerslagdata.png" /> 
+<img width="105" height="51" alt="Study Area" src="https://github.com/Merelkramer/Group2_NS/blob/4b426de68ac1f6b9e656964ed0dc9a9b86cb4786/images/Weerdata.png" /> <br>
+
+<img width="105" height="51" alt="Neerslag" src="https://github.com/Merelkramer/Group2_NS/blob/4b426de68ac1f6b9e656964ed0dc9a9b86cb4786/images/neerslagdata.png" /> <br>
+
+<img widht="105" height="51" alt="Sunhours"
+src="https://github.com/Merelkramer/Group2_NS/blob/4b426de68ac1f6b9e656964ed0dc9a9b86cb4786/images/tempdata.png" /> <br>

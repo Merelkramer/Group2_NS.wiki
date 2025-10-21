@@ -1,90 +1,55 @@
-Introduction 
-Background
+== 1 Introduction ==
+When planning a train journey in the Netherlands, many passengers use the '''NS Reisplanner''' application. For each travel option, this application not only shows the fastest route between two places, but also indicates how busy a train is expected to be. This is presented in three levels of crowding and allows passengers who are not bound to a fixed schedule to plan their trip differently — for example, by choosing a less crowded train.
 
-When planning a train journey in the Netherlands, many passengers use the NS Reisplanner application. For each travel option, this application not only shows the fastest route between two places but also indicates how busy a train is expected to be. This is presented in three levels of crowding and allows passengers who are not bound to a fixed schedule to plan their trip differently — for example, by choosing a less crowded train.
+Accurately forecasting passenger numbers is not only valuable for passengers but also essential for NS as a railway operator to allocate capacity efficiently and ensure service quality. Currently, NS predicts passenger numbers seven weeks in advance and refines these forecasts on the day of operation using a model that incorporates real-time information. However, the model’s accuracy is limited to normal operating conditions, highlighting the need for improved predictions during disruptions.
 
-Accurately forecasting passenger numbers is not only valuable for passengers but also essential for NS as a railway operator to allocate capacity efficiently and ensure service quality. Currently, NS predicts passenger numbers seven weeks in advance and refines these forecasts on the day of operation using a model that incorporates real-time information. However, the current model’s accuracy is limited to normal operating conditions, highlighting the need for improved predictions during disruptions.
+Disruptions such as delays, cancellations, or unexpected events can cause passenger flows to change suddenly, making accurate forecasting much more difficult. The scarcity of historical data on such irregular situations further complicates the development of reliable models. Nevertheless, short-term passenger predictions during disruptions are essential to support immediate operational decisions. Accurate forecasts can help NS adjust train capacity, provide timely passenger guidance, and mitigate the negative impacts of service interruptions on both passengers and railway operations.
 
-Disruptions — such as delays, cancellations, or unexpected events — can cause passenger flows to change suddenly, making accurate forecasting much more difficult. The scarcity of historical data on such irregular situations further complicates the development of reliable models. Nevertheless, short-term passenger predictions during disruptions are essential to support immediate operational decisions. Accurate forecasts can help NS adjust train capacity, provide timely passenger guidance, and mitigate the negative impacts of service interruptions on both passengers and railway operations.
+== 2 Research objective and questions ==
+The limitation of current NS prediction models to normal operating conditions leaves a clear gap in forecasting during disruptions, when accurate passenger information is most needed. This study addresses that gap by investigating how short-term passenger numbers can be predicted under disrupted conditions, using the available NS and external data sources. <br><br>
 
-Research Objective and Questions
+''Main research question:''
+'''Which factors and model design lead to the most accurate short-term prediction of passenger numbers on NS trains during disrupted operational conditions?''' <br><br>
 
-The limitation of current NS prediction models to normal operating conditions leaves a clear gap in forecasting during disruptions — precisely when accurate passenger information is most needed. This study addresses that gap by investigating how short-term passenger numbers can be predicted under disrupted conditions, using the available NS and external data sources.
+To answer this question, three sub-questions are defined. Together, they identify relevant data sources, provide insight into the impact of disruptions, determine the best combination of model inputs, and evaluate the prediction performance. Answering them will provide the insights needed to develop a reliable short-term prediction model adjusted to disrupted operational conditions. <br><br>
 
-The main research question is formulated as follows:
+''Sub-questions:'' <br>
 
-Which factors and model design lead to the most accurate short-term prediction of passenger numbers on NS trains during disrupted operational conditions?
+'''Relevant data and features:''' What operational, temporal, and external factors are most relevant for explaining variations in passenger numbers during disrupted conditions? <br>
 
-To answer this question, three sub-questions are defined. Together, they identify relevant data sources, build understanding of the impact of disruptions, determine the best combinations of model inputs, and evaluate the performance of the predictions. These sub-questions are as follows:
+'''Model development and training:''' In what way are disruption-related and predictive features processed and used to train a machine learning model for short-term passenger prediction? <br>
 
-#* Relevant data and features: What operational, temporal, and external factors are most relevant for explaining variations in passenger numbers during disrupted conditions?
-#* Model development and training: In what way are disruption-related and predictive features processed and used to train a machine learning model for short-term passenger prediction?
-#* Model evaluation and insights: To what extent does the inclusion of disruption-related factors improve prediction accuracy, and what do the most influential features reveal about passenger behavior during disruptions?
+'''Model evaluation and insights:''' To what extent does the inclusion of disruption-related factors improve prediction accuracy, and what do the most influential features reveal about passenger behavior during disruptions? <br>
 
-Study Area
+== 3 Study area ==
+The study area of this project covers part of the Dutch railway network, specifically the corridor between '''Amsterdam Schiphol Airport''', '''The Hague (Den Haag) Centraal''', and '''Rotterdam Centraal'''. It includes both conventional railway lines and the high-speed rail connection between Schiphol and Rotterdam. <br><br>
 
-The study area of this project covers part of the Dutch railway network, specifically the corridor between Amsterdam Schiphol Airport, The Hague (Den Haag) Centraal, and Rotterdam Centraal. It includes both conventional railway lines and the high-speed rail connection between Schiphol and Rotterdam.
+Within this network, the following stations are included: Schiphol Airport (Shl), Hoofddorp (Hfd), Nieuw Vennep (Nvp), Sassenheim (SSh), Leiden Centraal (Ledn), De Vink (Dvnk), Voorschoten (Vst), Den Haag Mariahoeve (Gvm), Den Haag Laan van NOI (Laa), Den Haag Centraal (Gvc), Den Haag HS (Gv), Den Haag Moerwijk (Gvmw), Rijswijk (Rsw), Delft (Dt), Delft Campus (Dtcp), Schiedam Centrum (Sdm), and Rotterdam Centraal (Rtd). <br><br>
 
-Within this network, the following stations are included:
+[[File:image.png|thumb|center|600px|Overview of the study area with NS train lines]]
 
-Schiphol Airport (Shl)
+== 4 Data overview ==
+This study uses train operation data provided by '''Nederlandse Spoorwegen (NS)''', covering all train movements within the selected study area during '''June 2024'''. The dataset includes approximately '''one million records''' with detailed information on scheduled and actual arrival and departure times, train series, and passenger estimates. <br><br>
 
-Hoofddorp (Hfd)
+In addition, external data sources were incorporated to account for influences on passenger behavior, including: <br>
 
-Nieuw Vennep (Nvp)
+Weather data from the ''Royal Netherlands Meteorological Institute (KNMI)''
 
-Sassenheim (SSh)
+Event data for the same period (concerts, festivals, sports events, etc.)
 
-Leiden Centraal (Ledn)
+Calendar information (public holidays, vacation periods) <br><br>
 
-De Vink (Dvnk)
+The detailed preprocessing and integration of these datasets are described in the ''Methodology'' section.
 
-Voorschoten (Vst)
+== 5 Structure of the report ==
+The report is structured as follows: <br>
 
-Den Haag Mariahoeve (Gvm)
+The '''Introduction''' presents the background, objectives, and research questions.
 
-Den Haag Laan van NOI (Laa)
+The '''Methodology''' describes the data preparation, feature engineering, and model development.
 
-Den Haag Centraal (Gvc)
+The '''Results''' section presents the model evaluation outcomes and findings.
 
-Den Haag HS (Gv)
+The '''Discussion''' interprets the results and their implications.
 
-Den Haag Moerwijk (Gvmw)
-
-Rijswijk (Rsw)
-
-Delft (Dt)
-
-Delft Campus (Dtcp)
-
-Schiedam Centrum (Sdm)
-
-Rotterdam Centraal (Rtd)
-
-[[File:image.png|thumb|center|400px|Overview of the study area with the NS train lines]]
-
-Data Overview
-
-This study uses train operation data provided by Nederlandse Spoorwegen (NS), covering all train movements within the selected study area during June 2024. The dataset includes approximately one million records with detailed information on scheduled and actual arrival and departure times, train series, and passenger estimates.
-
-In addition, external data sources were incorporated to account for factors influencing passenger behavior, including:
-
-Weather data from the Royal Netherlands Meteorological Institute (KNMI).
-
-Event data for the same period, representing external influences such as festivals or major public gatherings.
-
-The detailed preprocessing and integration of these datasets are described in the Methodology section.
-
-Structure of the Report
-
-The report is structured as follows:
-
-The Introduction presents the context, objectives, and research questions.
-
-The Methodology explains the data preparation, feature engineering, and model development.
-
-The Results section presents the model evaluation outcomes and key findings.
-
-The Discussion interprets the results and outlines their implications.
-
-The Conclusion summarizes the main insights and offers recommendations for future research and practical implementation
+The '''Conclusion''' summarizes the key insights and provides recommendations for further research.

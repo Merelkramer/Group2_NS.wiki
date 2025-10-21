@@ -163,3 +163,5 @@ study.
 
 <img widht="105" height="51" alt="Sunhours"
 src="https://github.com/Merelkramer/Group2_NS/blob/4b426de68ac1f6b9e656964ed0dc9a9b86cb4786/images/tempdata.png" /> <br>
+
+''Figure 2: Weather data overview for June 2024 (KNMI, n.d.)''

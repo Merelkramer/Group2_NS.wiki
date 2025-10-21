@@ -242,3 +242,91 @@ MX
 m=1
 γm hm(x)
 where each hm(x) is a small decision tree, γm is its weight, and M is the total number of trees.
+
+== 2.4 Model implementation ==
+
+=== 2.4.1 Linear regression model ===
+==== Data and Features: ====
+The dataset consists of approximately 98,000 rows, each representing a train ride (or scheduled train ride)
+between two stations. The key variables were: <br>
+
+'''- Target variable:'''' ''REALISATIE (actual passenger count)'' <br>
+'''- Main predictor:'''' ''PROGNOSE_REIZEN (NS’s forecast)'' <br>
+'''- Additional features:''' <br>
+• ''' Time-based:''' ''WEEK_DAG_NR'' (day of week) <br>
+• ''' Route details:''' ''TRAJECT'', ''station1'', ''station2'', ''TREINSERIEBASIS'', ''DAGDEELTREIN''<br>
+• ''' Operational factors:''' ''delay'', ''delay_missing'', ''Cancelled'', ''ExtraTrain'', ''prognose_missing''<br>
+
+Categorical variables were one-hot encoded, meaning that additional features were created with values 0 and 1 to convey whether the ride is in the category or not. Thus, after preprocessing there were 133 total features.
+
+==== Model Setup: ====
+
+A standard Linear Regression model from the scikit-learn library was implemented. A chronological split of
+the dataset was made with the last week (7 days) used for testing and the rest for training:<br>
+
+• Training set: 75,153 samples
+• Test set: 23,459 samples
+
+Multiple feature combinations were tested to assess the contribution of different data dimensions (e.g., “Base
++ Delay”, “Base + Stations”, “Full”).
+
+==== Evaluation Metrics: ====
+To evaluate model fit, Mean Absolute Error (MAE) - average magnitude of prediction errors -, Root Mean
+Squared Error (RMSE), which emphasizes larger errors more strongly due to the squaring term, and Coefficient
+of Determination (R2) which is the proportion of variance in the target that is explained by the model, were
+calculated. For the MAE and RMSE the lower the value the better, while for R2 which ranges from 0 to 1, the
+larger the value the better the model fit.
+
+'' Table 3: Linear Regression performance compared to NS 7-week forecast ''
+{| class="wikitable" style="width:80%; text-align:center;"
+! Feature Set
+! MAE
+! RMSE
+! R²
+|-
+|7-week Forecast (baseline)
+|61.69
+|99.62
+|0.786
+|-
+|Set 1: Base + Delay
+|60.25
+|94.92
+|0.806
+|-
+|Set 2: Base + Stations
+|59.97
+|94.68
+|0.807
+|-
+|Set 3: Delay + Stations
+|59.95
+|94.66
+|0.807
+|-
+|'''Set 4: Add Route + Time'''
+|'''59.77'''
+|'''93.52'''
+|'''0.812'''
+|-
+|Set 5: Disruptions Full
+|60.25
+|94.92
+|0.806
+|-
+|Set 6: Full
+|60.89
+|93.80
+|0.810
+|}
+
+==== Takeaways: ====
+The Linear Regression model improved the NS 7-week forecast, achieving lower MAE and RMSE and a higher
+R2 value. The best-performing configuration (Set 4: Add Route + Time) achieved an R2 of 0.812, compared to
+0.786.
+
+==2.5 Gradient Boosted Trees Framework==
+
+==2.6 Model evaluation ==
+
+=Results=

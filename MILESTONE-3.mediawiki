@@ -164,3 +164,81 @@ study.
 <img width="105" height="51" alt="Study Area" src="https://github.com/Merelkramer/Group2_NS/blob/4b426de68ac1f6b9e656964ed0dc9a9b86cb4786/images/tempdata.png" /> <br>
 
 ''Figure 2: Weather data overview for June 2024 (KNMI, n.d.)''
+
+=== 2.1.2 Data Cleaning and Preprocessing ===
+
+All train movements passing through the selected study area were included in this analysis. This means that
+not only were trains that starting or end within the area considered, but also those that travel through the cor-
+ridor. For the latter category, the trajectories were truncated at the boundaries of the study area to ensure
+spatial consistency.
+To enable reliable time related analyses, all timestamp variables were converted to a standardized datetime
+format, allowing accurate comparison and aggregation across different data sources. Additional preprocessing
+steps involved creating new variables that capture key operational characteristics, such as departure and arrival
+delays, train cancellations, and unscheduled (extra) train services. These derived attributes make it possible
+to identify and analyze periods of service disruption in greater detail.
+
+=== 2.1.3 Exploratory Data Analysis ===
+After preprocessing, exploratory data analysis (EDA) was performed to better understand the characteristics
+and relationships within the dataset. The exploration included visual and statistical analyses of variables such
+as passenger counts, delays, cancellations, and weather conditions. Patterns were examined across differ-
+ent times of day and days of the week to identify recurring trends in travel behavior. Correlations between
+disruptions and passenger demand were analyzed to guide feature selection for the predictive model. Addi-
+tionally, distributions and missing value patterns were assessed to ensure data quality and to inform further
+preprocessing decisions.
+Precise timeline :
+- Introduction :
+- Exploring the influence of some parameters on the crowding (REALISATIE) :
+- Daily patterns (day/time of the week/day)
+- Frequency of trains
+- Delays/small delays
+- Weather
+- Exploring the influence of some parameters on the deviation (AFWIJKING) :
+- Cancellations
+- Weather (average + bar plots)
+- Delays/small delays
+
+== 2.2 Feature engineering ==
+
+== 2.3 Model selection and development ==
+The problem of this project is a supervised regression problem. In the problem, there are input features
+(delays, estimated crowd, cancellations, time-of-day etc.) and a target variable of actual passenger count.
+Since there is information on the real passenger numbers, the model learns from examples where the “correct
+answer” is known, deeming it a supervised problem. Since the target variable is a numeric value (the number
+of passengers), the problem is a regression task. <br>
+
+To improve the accuracy of the estimated passenger numbers two machine learning models were selected.
+First, Linear Regression is applied which serves as a simpler model creating a benchmark and allowing easy
+interpretation of results. This is then followed by Gradient Boosted Trees model which allows to take into
+consideration nonlinear effects, and in general is known to be robust and provide accurate forecasts for real-
+world problems.
+
+=== 2.3.1 Linear Regression ===
+Concept: In the Linear Regression model, the target variable (in this project - passenger number estimate) is
+considered as a weighted sum of input factors. <br>
+
+The general form of the model is given by: <br>
+
+ˆy = β0 + β1 · Delay + β2 · 7-week Estimated Crowd + β3 · peak time + · · · + βn · xn <br>
+
+where ˆy is the predicted passenger count, and each coefficient βi measures the impact of a specific feature
+such as train delay, cancellations, weekend/weekday, or peak/off-peak timing.
+The result both gives an estimate that can be used by NS, while also providing a benchmark. This benchmark
+can be compared with the existing 7-week estimates as well as with the Gradient Boosted Trees model results
+to judge whether the added complexity is beneficial. 
+
+=== 2.3.2 Gradient Boosted Tree ===
+For the main predictive model, the Gradient Boosted Trees framework is implemented with XGBoost or Light-
+GBM. <br>
+
+Concept: Gradient Boosting builds a collection of many small decision trees. Decision Trees split the data into
+“if–then” rules, for example:
+• If peak hour and delay > 10 minutes → predict higher passenger count.
+• If off-peak and cancellation → predict lower passenger count.
+Each new tree focuses on correcting the errors of the previous ones, and the final prediction is a weighted
+combination of all trees.
+The model can be expressed as:
+ˆy =
+MX
+m=1
+γm hm(x)
+where each hm(x) is a small decision tree, γm is its weight, and M is the total number of trees.

@@ -1,6 +1,7 @@
 # Project Backlog
 
-<img width="1751" height="973" alt="image" src="https://github.com/user-attachments/assets/5b7adff2-6f82-45d8-82a2-78818f354958" />
+<img width="1744" height="1005" alt="image" src="https://github.com/user-attachments/assets/051f055e-cf2a-4384-b399-97bb74874a4e" />
+
 
 # Sprint Reviews and Retrospectives
 

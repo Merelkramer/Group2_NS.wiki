@@ -1,6 +1,6 @@
 # Project Backlog
 
-<img width="1120" height="593" alt="Backlog" src="https://github.com/user-attachments/assets/69aa1fa0-e34d-4687-ab76-faffad01272a" />
+<img width="1751" height="973" alt="image" src="https://github.com/user-attachments/assets/5b7adff2-6f82-45d8-82a2-78818f354958" />
 
 # Sprint Reviews and Retrospectives
 
@@ -44,6 +44,38 @@ In parallel, progress continued on the machine learning implementation, focusing
 - **What could be improved:** Data integration between disruption, event, and weather sources remains complex and needs careful handling. Further clarity is needed on how to quantify and separate positive versus negative contributing factors.
 
 - **Next steps:** Finalize integration of the disruption and status data. Begin model training using the cleaned dataset with Linear Regression and Gradient Boosted Trees. Explore the addition of event and weather data as extra features for model validation. Continue maintaining regular communication with NS to ensure alignment.
+
+
+## Sprint 4
+
+### Review
+
+During this sprint, the team began developing the ML models. Challenges persist with the disruption dataset, that were addressed directly with NS. Data visualization was finished, though no clear trend could be determined. 
+
+Following the meeting and professor feedback, the team agreed not to use neural networks, to involve the TA and NS teams more closely, and to merge all scripts into a single unified codebase. Plans were also made to integrate weather data and begin feature engineering for the upcoming machine learning models, including the development of the Gradient Boosted Trees algorithm.
+
+### Retrospective
+
+- **What went well:** The team identified each member's strengths and improved overall organization. Feedback from the professor and teaching team provided clear guidance on next steps and modelling priorities.
+
+- **What could be improved:** Persistent data integration issues with the disruption dataset limited progress in modelling. Coordination with NS and TA should occur earlier to reduce bottlenecks. 
+
+- **Next steps:** Request technical support from TA and NS for disruption data issues, finalize the merged dataset with weather integration, and begin Gradient Boosted Trees implementation. Continue improving data visualization and proceed with initial feature engineering.
+
+## Sprint 5
+
+### Review
+
+For this sprint focus was on refining the ML models. Based on TA feedback, a new features were added to model to enhance explainability, while less informative features were removed to improve model efficiency. The alternative of train only on delayed data was explored, to focus analysis on relevant cases. Delay impact visualizations were refined, and the most illustrative cases were selected. The team also began exploring feature combinations, disruption categorization, and SHAP importance analysis. Outreach to NS was made to understand their modelling variables and dependencies
+After testing multiple algorithms, the MLP (Multi-Layer Perceptron) achieved better results than both Gradient Boosted Trees and Linear Regression.
+
+### Retrospective
+
+- **What went well:** Group discussion and TA’s input was constructive and influenced model improvements, particularly in feature definition. The team successfully compared multiple models, selected the most effective approach, and distributed report-writing tasks efficiently..
+
+- **What could be improved:** Improve communication to prevent misalignment in the features fed into the model, thereby avoiding rework.
+
+- **Next steps:** Finalize all model documentation, complete result visualizations, and prepare the final report and presentation for submission.
 ---
 
 # Group Meetings
@@ -124,3 +156,16 @@ In parallel, progress continued on the machine learning implementation, focusing
 - Look at specific disruption behaviour
 - Include shap importance of variables
 - Conduct parameter tuning
+
+### 23/10/2025
+
+- MLP has better results than BT and LR
+- Present 3 models, recomend MLP
+- 1 week not representative, as compared to others, try no to train with that data
+- Final meet on monday before submition
+
+### 27/10/2025
+
+- Overview if report
+- Divide final report writting responsabilities
+- Include special events days

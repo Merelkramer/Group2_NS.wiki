@@ -167,6 +167,7 @@ After testing multiple algorithms, the MLP (Multi-Layer Perceptron) achieved bet
 
 ### 27/10/2025
 
-- Overview if report
+- Overview of report
 - Divide final report writting responsabilities
 - Include special events days
+- Group reflexion on the Discussion part 

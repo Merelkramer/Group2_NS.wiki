@@ -171,3 +171,16 @@ After testing multiple algorithms, the MLP (Multi-Layer Perceptron) achieved bet
 - Divide final report writting responsabilities
 - Include special events days
 - Group reflexion on the Discussion part 
+
+### 31/10/2025 
+
+- Presentation preparation
+- Focus more on results 
+- Do not include "Thank you" slide
+- Meet on monday again to rehearse 
+- Split of topics to cover:
+1.Merel Introduction
+2.Laure Data Exploration
+3.Alejandro Results
+4.Luuk Limitations
+5.Amelia Takeaway
